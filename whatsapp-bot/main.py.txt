@@ -1,0 +1,21 @@
+from flask import Flask, request
+from twilio.twiml.messaging_response import MessagingResponse
+
+app = Flask(__name__)
+
+@app.route("/whatsapp", methods=['POST'])
+def whatsapp_reply():
+    mesaj = request.form.get('Body').lower()
+    cevap = MessagingResponse()
+
+    if "fiyat" in mesaj:
+        cevap.message("Fiyat bilgisi için işletme ile iletişime geçin")
+    elif "randevu" in mesaj:
+        cevap.message("Randevu almak için uygun gün ve saati yazınız")
+    else:
+        cevap.message("Sizi müşteri temsilcisine bağlıyorum")
+
+    return str(cevap)
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=3000)
